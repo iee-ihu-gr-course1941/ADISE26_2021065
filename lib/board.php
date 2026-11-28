@@ -2,7 +2,7 @@
 function show_board(){ // συνάρτηση που διαβάζει την τρέχουσα εικόνα του παιχνιδιού όπως την κατάσταση, το board και τις κάρτες
     global $mysqli;
     
-    $get_game_board = $mysqlvar -> query("SELECT * FROM game_board ORDER BY y DESC, x ASC"); // φέρνει τα 25 τετράγωνα με τις γραμμές(y) από πάνω προς τα κάτω και τις στήλες x από αριστερά προς τα δεξιά
+    $get_game_board = $mysqlvar -> query("SELECT * FROM game_board ORDER BY y DESC, x ASC"); // φέρνει τα 25 τετράγωνα του ταμπλό με τις γραμμές(y) από πάνω προς τα κάτω και τις στήλες x από αριστερά προς τα δεξιά
     $board = $get_game_board -> fetch_all(MYSQLI_ASSOC); // μετατροπή σε πίνακα
 
     $get_cards = $mysqlvar -> query("SELECT id, card_name, card_location, first_player, moves 
