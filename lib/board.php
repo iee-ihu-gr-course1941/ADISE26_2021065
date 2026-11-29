@@ -28,7 +28,14 @@ function reset_board(){
 
     $mysqli -> query("UPDATE game_status SET status='Initialized', player_turn='', result=NULL"); // μηδενισμός αποτελέσματος και αλλαγή κατάστασης και σειράς παίκτη
     
-    
+    //σε αυτό το κομμάτι κώδικα θέτουμε τις θέσεις των πιονιών, Blue και Red, στις πρώτες γραμμές(y=1 & y=5)
+    //στην μέση αυτών των γραμμών (στήλη x=3) υπάρχουν τα δύο πιόνια Master ενώ στις υπόλοιπες στήλες τα πιόνια Student
+    //πρώτα για τον παίκτη που έχει τα πιόνια με χρώμα Red και έπειτα για αυτόν με τα πιόνια με χρώμα Blue
+    $mysqli -> query("UPDATE game_board SET piece_type='Student', piece_color='Red' WHERE y=1 AND x IN(1,2,4,5)");
+    $mysqli -> query("UPDATE game_board SET piece_type='Master', piece_color='Red' WHERE y=1 AND x=3");
+
+    $mysqli -> query("UPDATE game_board SET piece_type='Student', piece_color='Blue' WHERE y=5 AND x IN(1,2,4,5)");
+    $mysqli -> query("UPDATE game_board SET piece_type='Master', piece_color='Blue' WHERE y=5 AND x=3");
 
     show_board();
 }
