@@ -5,7 +5,7 @@ function show_board(){ // συνάρτηση που διαβάζει την τρ
     $get_game_board = $mysqli -> query("SELECT * FROM game_board ORDER BY y DESC, x ASC"); // φέρνει τα 25 τετράγωνα του ταμπλό με τις γραμμές(y) από πάνω προς τα κάτω και τις στήλες x από αριστερά προς τα δεξιά
     $board = $get_game_board -> fetch_all(MYSQLI_ASSOC); // μετατροπή σε πίνακα
 
-    $get_cards = $mysqlvar -> query("SELECT id, card_name, card_location, first_player, moves 
+    $get_cards = $mysqli -> query("SELECT id, card_name, card_location, first_player, moves 
                                    FROM cards WHERE card_location!='Deck'"); // φέρνει τις 5 ενεργές κάρτες τις παρτίδας και αγνοεί αυτές που βρίσκονται στην άκρη (Deck)
     $cards = $get_cards -> fetch_all(MYSQLI_ASSOC);
     
