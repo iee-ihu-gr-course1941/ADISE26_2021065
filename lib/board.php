@@ -22,9 +22,14 @@ function show_board(){ // συνάρτηση που διαβάζει την τρ
 function reset_board(){
     global $mysqli;
 
+    $mysqli -> query("UPDATE players SET token=NULL, username = NULL"); // μηδενισμός token και όνομα χρήστη
+
+    $mysqli -> query("UPDATE cards SET card_location = 'Deck'"); // θέτει όλες τις κάρτες να βρίσκονται πίσω στην τράπουλα(Deck)
+
+    $mysqli -> query("UPDATE game_status SET status='Initialized', player_turn='', result=NULL"); // μηδενισμός αποτελέσματος και αλλαγή κατάστασης και σειράς παίκτη
+    
     
 
-    $mysqli -> query("UPDATE game_status SET status='Initialized', player_turn='', result=NULL");// μηδενισμός αποτελέσματος και αλλαγή κατάστασης και σειράς παίκτη
     show_board();
 }
 
