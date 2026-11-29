@@ -9,8 +9,8 @@ function show_board(){ // συνάρτηση που διαβάζει την τρ
                                    FROM cards WHERE card_location!='Deck'"); // φέρνει τις 5 ενεργές κάρτες τις παρτίδας και αγνοεί αυτές που βρίσκονται στην άκρη (Deck)
     $cards = $get_cards -> fetch_all(MYSQLI_ASSOC);
     
-    $get_game_status = $mysqlvar -> query("SELECT * from game_status");
-    $status = $get_game_status -> fetch_all(MYSQLI_ASSOC);
+    $get_game_status = $mysqli -> query("SELECT * from game_status");
+    $status = $get_game_status -> fetch_assoc();
 
     echo json_encode([ // μετατροπή των δεδομένων σε JSON
         'status' => $status, // η κατάσταση του παιχνιδιού
@@ -37,7 +37,23 @@ function reset_board(){
     $mysqli -> query("UPDATE game_board SET piece_type='Student', piece_color='Blue' WHERE y=5 AND x IN(1,2,4,5)");
     $mysqli -> query("UPDATE game_board SET piece_type='Master', piece_color='Blue' WHERE y=5 AND x=3");
 
+    $cards_location = ['Red','Red','Blue','Blue','Neutral'] // οι 5 θέσεις των καρτών στο μοίρασμα, από δύο στους Red και Blue και μία στη μέση 
+    $first_player = 'Red';
+
+    $random_cards = $mysqli -> query("SELECT id, first_player FROM cards ORDER BY RAND() LIMIT 5"); // επιλέγονται τυχαία οι 5 κάρτες 
+    $picked_cards = $random_cards -> fetch_all(MYSQLI_ASSOC); // αποθήκευση των 5 τυχαίων καρτών σε πίνακα
+
+    // αρχή τυχαίου μοιράσματος των 5 καρτών
+    foreach($picked_cards as $index => $card){ 
+        $card_id = (int)$card['id']; // id της κάρτας ως ακέραιος
+        $loc = $cards_location[$index]; // θέση της κάρτας(Red,Blue,Neutral);
+        $mysqli -> query("UPDATE cards SET card_location='$loc' WHERE id='$card_id'"); // ενημέρωση της θέσης της κάρτας στην βάση
+
+        if($loc=='Neutral'){
+            $first_player=$card['first_player'];
+        }
+    
+    }
     show_board();
 }
-
 ?>
