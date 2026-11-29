@@ -6,7 +6,6 @@ CREATE TABLE `game_board` ( -- 5x5 πίνακας/ταμπλό όπου αναπ
   PRIMARY KEY (`x`,`y`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
 
--- Εισαγωγή των 25 τετραγώνων του ταμπλό (αρχικά άδεια)
 INSERT INTO `game_board` (`x`, `y`) VALUES
 (1,1),(2,1),(3,1),(4,1),(5,1),
 (1,2),(2,2),(3,2),(4,2),(5,2),
