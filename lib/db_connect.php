@@ -1,18 +1,17 @@
 <?php
-$host='localhost';
-$db = 'onitama_db'; // το όνομα της βάσης στο phpmyadmin
-require_once "db_upass.php";
 
-$user=$DB_USER;
-$pass=$DB_PASS;
+require_once __DIR__ . '/../private/db_upass.php';
 
-if(gethostname()=='users.iee.ihu.gr') {
-	$mysqli = new mysqli($host, $user, $pass, $db,null,'/home/student/iee/2021/iee2021065/mysql/run/mysql.sock');
-} else {
-        $mysqli = new mysqli($host, $user, $pass, $db);
-}
+$mysqli = new mysqli(
+    $DB_HOST,
+    $DB_USER,
+    $DB_PASS,
+    $DB_NAME,
+    null,
+    $DB_SOCKET
+);
 
 if ($mysqli->connect_errno) {
-    echo "Failed to connect to MySQL: (" . 
-    $mysqli->connect_errno . ") " . $mysqli->connect_error;
-}?>
+    echo "Failed to connect to MySQL: (" .
+        $mysqli->connect_errno . ") " . $mysqli->connect_error;
+}
