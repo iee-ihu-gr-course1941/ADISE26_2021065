@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . '/../private/db_upass.php';
+require_once __DIR__ . '/db_upass.php';
 
 $mysqli = new mysqli(
     $DB_HOST,
