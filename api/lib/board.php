@@ -9,7 +9,7 @@ function show_board(){ // συνάρτηση που διαβάζει την τρ
                                    FROM cards WHERE card_location!='Deck'"); // φέρνει τις 5 ενεργές κάρτες τις παρτίδας και αγνοεί αυτές που βρίσκονται στην άκρη (Deck)
     $cards = $get_cards -> fetch_all(MYSQLI_ASSOC);
     
-    $get_game_status = $mysqli -> query("SELECT * from game_status");
+    $get_game_status = $mysqli -> query("SELECT * FROM game_status");
     $status = $get_game_status -> fetch_assoc();
 
     echo json_encode([ // μετατροπή των δεδομένων σε JSON
@@ -23,11 +23,9 @@ function reset_board(){
     global $mysqli;
 
     $mysqli -> query("UPDATE players SET token=NULL, username = NULL"); // μηδενισμός token και όνομα χρήστη
-
     $mysqli -> query("UPDATE cards SET card_location = 'Deck'"); // θέτει όλες τις κάρτες να βρίσκονται πίσω στην τράπουλα(Deck)
+    $mysqli -> query("UPDATE game_board SET piece_type=NULL, piece_color=NULL"); //καθαρισμός ταμπλού από την προηγούμενη παρτίδα
 
-    $mysqli -> query("UPDATE game_status SET status='Initialized', player_turn='', result=NULL"); // μηδενισμός αποτελέσματος και αλλαγή κατάστασης και σειράς παίκτη
-    
     //σε αυτό το κομμάτι κώδικα θέτουμε τις θέσεις των πιονιών, Blue και Red, στις πρώτες γραμμές(y=1 & y=5)
     //στην μέση αυτών των γραμμών (στήλη x=3) υπάρχουν τα δύο πιόνια Master ενώ στις υπόλοιπες στήλες τα πιόνια Student
     //πρώτα για τον παίκτη που έχει τα πιόνια με χρώμα Red και έπειτα για αυτόν με τα πιόνια με χρώμα Blue
@@ -37,7 +35,7 @@ function reset_board(){
     $mysqli -> query("UPDATE game_board SET piece_type='Student', piece_color='Blue' WHERE y=5 AND x IN(1,2,4,5)");
     $mysqli -> query("UPDATE game_board SET piece_type='Master', piece_color='Blue' WHERE y=5 AND x=3");
 
-    $cards_location = ['Red','Red','Blue','Blue','Neutral'] // οι 5 θέσεις των καρτών στο μοίρασμα, από δύο στους Red και Blue και μία στη μέση 
+    $cards_location = ['Red','Red','Blue','Blue','Neutral']; // οι 5 θέσεις των καρτών στο μοίρασμα, από δύο στους Red και Blue και μία στη μέση 
     $first_player = 'Red';
 
     $random_cards = $mysqli -> query("SELECT id, first_player FROM cards ORDER BY RAND() LIMIT 5"); // επιλέγονται τυχαία οι 5 κάρτες 
@@ -52,8 +50,8 @@ function reset_board(){
         if($loc=='Neutral'){
             $first_player=$card['first_player'];
         }
-    
     }
+    $mysqli -> query("UPDATE game_status SET status='Initialized', player_turn='$first_player', result=NULL");// μηδενισμός αποτελέσματος και αλλαγή κατάστασης και σειράς παίκτη
     show_board();
 }
 ?>
