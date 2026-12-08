@@ -3,6 +3,8 @@
 require_once __DIR__ . '/lib/db_connect.php'; // σύνδεση με την βάση δεδομένων 
 require_once __DIR__ . '/lib/board.php'; // σύνδεση με τις show_board() και reset_board() functions
 require_once __DIR__ . '/lib/game.php'; // σύνδεση με την show_game_status() function
+require_once __DIR__ . '/lib/users.php';
+
 header('Content-Type: application/json; charset=utf-8');
 
 $http_method = $_SERVER['REQUEST_METHOD']; // παίρνουμε την μέθοδο του http αιτήματος (GET,POST,PUT);
