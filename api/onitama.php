@@ -9,6 +9,7 @@ header('Content-Type: application/json; charset=utf-8');
 
 $http_method = $_SERVER['REQUEST_METHOD']; // παίρνουμε την μέθοδο του http αιτήματος (GET,POST,PUT);
 $request = explode('/', trim($_SERVER['PATH_INFO'] ?? '', '/'));
+$input = json_decode(file_get_contents('php://input'),true) ?? []; // διάβασμα των json δεδομένων και μετατροπή σε php πίνακα
 
 switch($r = array_shift($request)){
     case 'board': // endpoint υπεύθυνο για ανάγνωση ταμπλό και καρτών
@@ -27,6 +28,12 @@ switch($r = array_shift($request)){
         }else{
             header("HTTP/1.1 405 Method Not Allowed");
         } 
+        break;
+
+    case 'players': //endpoint υπεύθυνο για την διαχείριση των παικτών
+        $player_color = array_shift($request);
+        playerControl($http_method,$player_color,$input);
+        break;
 
         default: // περίπτωση όπου το URL δεν αντιστοιχεί σε γνωστό endpoint
             header("HTTP/1.1 404 Not Found");
