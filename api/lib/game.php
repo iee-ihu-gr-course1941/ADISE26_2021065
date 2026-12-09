@@ -1,6 +1,6 @@
+<?php
 // η game.php ελέγχει την κατάσταση του παιχνιδιού και αν έχει εγκαταλέιψει κάποιος παίκτης
 // ζητούμενο το timeout από τις απαιτήσεις της εργασίας (session timeout)
-<?php
 function show_game_status(){
     global $mysqli;
     check_player_timeout();
