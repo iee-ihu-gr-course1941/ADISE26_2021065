@@ -54,7 +54,7 @@
         }
 
         // δημιουργία και ανάθεση token
-        $token = bin2hex(random_bytes(16)); // μέσω αυτής της εντολής, δημιουργείται ένα τυχαίο session token 32 ψηφίων για ταυτοποίηση στις κινήσεις
+        $token = bin2hex(random_bytes(16)); // μέσω αυτής της εντολής, δημιουργείται ένα τυχαίο session token 32 ψηφίων
         $update_query = $mysqli -> prepare("UPDATE players SET username = ?, token = ? WHERE piece_color = ?");
         $check_query -> bind_param("sss",$username,$token,$player_color);
         $check_query -> execute();
