@@ -42,15 +42,22 @@
         $username = trim($input['username']);
 
         // ελέγχουμε αν υπάρχει ήδη παίκτης που έχει το χρώμα Red ή Blue 
-        $query = $mysqli -> prepare("SELECT username FROM players WHERE piece_color = ?");
-        $query -> bind_param("s",$player_color);
-        $query -> execute();
-        $existingPlayer = $query -> get_result() -> fetch_assoc();
+        $check_query = $mysqli -> prepare("SELECT username FROM players WHERE piece_color = ?");
+        $check_query -> bind_param("s",$player_color);
+        $check_query -> execute();
+        $existingPlayer = $check_query -> get_result() -> fetch_assoc();
 
         if($existingPlayer && $existingPlayer['username']!=null){
             header("HTTP/1.1 400 Bad Request");
             echo json_encode(['errormsg'=> "Player $player_color already exists with username " . $existingPlayer['username']]);
-            return;
+            return; // λήξη της function αν έχει βρεθεί παίκτης
         }
-   }
+
+        // δημιουργία και ανάθεση token
+        $token = bin2hex(random_bytes(16)); // μέσω αυτής της εντολής, δημιουργείται ένα τυχαίο session token 32 ψηφίων για ταυτοποίηση στις κινήσεις
+        $update_query = $mysqli -> prepare("UPDATE players SET username = ?, token = ? WHERE piece_color = ?");
+        $check_query -> bind_param("sss",$username,$token,$player_color);
+        $check_query -> execute();
+
+    }
 ?>
