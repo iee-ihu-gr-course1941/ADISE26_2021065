@@ -59,6 +59,7 @@
         $update_query -> bind_param("sss",$username,$token,$player_color);
         $update_query -> execute();
 
+        //ελέγχουμε το πλήθος τω συνδεδεμένων παικτών και αν είναι 2 τότε ξεκινάει το παιχνίδι
         $count = $mysqli -> query("SELECT COUNT(*) AS count FROM players WHERE username IS NOT NULL"); // μετράμε πόσοι παίκτες είναι συνδεδεμένοι συνολικά
         $countPlayers = (int)$count -> fetch_assoc()['count'];
 
@@ -73,6 +74,7 @@
         }elseif($countPlayers == 2){
             $mysqli -> query("UPDATE game_status SET status='Start'");
         }
+
         echo json_encode([
             'username'=>$username,
             'piece_color'=>$player_color,
