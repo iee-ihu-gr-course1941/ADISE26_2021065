@@ -1,5 +1,6 @@
-// το συγκεκριμένο αρχείο είναι υπεύθυνο για να δέχεται τα HTTP αιτήματα (GET,POST, PUT)
 <?php
+// το συγκεκριμένο αρχείο είναι υπεύθυνο για να δέχεται τα HTTP αιτήματα (GET,POST, PUT)
+
 require_once __DIR__ . '/lib/db_connect.php'; // σύνδεση με την βάση δεδομένων 
 require_once __DIR__ . '/lib/board.php'; // σύνδεση με τις show_board() και reset_board() functions
 require_once __DIR__ . '/lib/game.php'; // σύνδεση με την show_game_status() function

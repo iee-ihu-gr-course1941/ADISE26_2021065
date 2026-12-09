@@ -1,5 +1,5 @@
-// το συγκεκριμένο αρχείο είναι υπεύθυνο για την διαχείριση, τo login και την ταυτοποίηση των παικτών
 <?php
+// το συγκεκριμένο αρχείο είναι υπεύθυνο για την διαχείριση, τo login και την ταυτοποίηση των παικτών
    function playerControl($method,$player_color,$input){
         if($method == 'GET'){
             show_player_info($player_color);
@@ -14,7 +14,7 @@
         global $mysqli;
 
         if($player_color != 'Red' && $player_color != 'Blue'){ // έλεγχος χρώματος παίκτη σε περίπτωση που δεν είναι έγκυρο
-            header("HTTP/1.1 405 Method Not Allowed");
+            header("HTTP/1.1 400 Bad Request");
             echo json_encode(['errormsg' => 'Invalid player color. Use Red or Blue.']); // μήνυμα λάθους σε json μορφή
             return; // τερματισμός της function show_player_info
         }
@@ -26,5 +26,31 @@
     }
 
    function set_player($player_color,$input){ // function υπεύθυνη για το login του παίκτη
+        global $mysqli;
+        if($player_color != 'Red' && $player_color != 'Blue'){
+            header("HTTP/1.1 400 Bad Request");
+            echo json_encode(['errormsg' => 'Invalid player color. Use Red or Blue.']);
+            return;
+        }
+
+        if(!isset($input['username']) || trim($input['username']=='')){ // έλεγχος αν στάλθηκε username και αν δεν είναι κενό
+            header("HTTP/1.1 400 Bad Request");
+            echo json_encode(['errormsg' => 'Username is required.']);
+            return;
+        }
+
+        $username = trim($input['username']);
+
+        // ελέγχουμε αν υπάρχει ήδη παίκτης που έχει το χρώμα Red ή Blue 
+        $query = $mysqli -> prepare("SELECT username FROM players WHERE piece_color = ?");
+        $query -> bind_param("s",$player_color);
+        $query -> execute();
+        $existingPlayer = $query -> get_result() -> fetch_assoc();
+
+        if($existingPlayer && $existingPlayer['username']!=null){
+            header("HTTP/1.1 400 Bad Request");
+            echo json_encode(['errormsg'=> "Player $player_color already exists with username " . $existingPlayer['username']]);
+            return;
+        }
    }
 ?>
