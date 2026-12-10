@@ -9,19 +9,31 @@ require_once __DIR__ . '/lib/users.php';
 header('Content-Type: application/json; charset=utf-8');
 
 $http_method = $_SERVER['REQUEST_METHOD']; // παίρνουμε την μέθοδο του http αιτήματος (GET,POST,PUT);
-$request = explode('/', trim($_SERVER['PATH_INFO'] ?? '', '/'));
+$request = explode('/', trim($_SERVER['PATH_INFO'] ?? '', '/')); // χωρίζει το url (πχ http://localhost/.../onitama.php/board) μετά το onitama.php, σε πίνακα λέξεων
 $input = json_decode(file_get_contents('php://input'),true) ?? []; // διάβασμα των json δεδομένων και μετατροπή σε php πίνακα
 
 switch($r = array_shift($request)){
-    case 'board': // endpoint υπεύθυνο για ανάγνωση ταμπλό και καρτών
-        if($http_method == 'GET'){
-            show_board(); // εμφάνιση ταμπλό, καρτών και κατάστασης
-        }elseif($http_method == 'POST'){
+    case 'board': // endpoint υπεύθυνο για ανάγνωση ταμπλό, καρτών, κινήσεις πιονιών
+       $sub_resource = array_shift($request); // ελέγχουμε αν συνεχίζει το endpoint 
+       if($sub_resource==null){ // περίπτωση όπου δεν συνεχίζει και σταματάει σε /board
+        if($http_method=='GET'){
+            show_board();
+        }elseif($http_method=='POST'){
             reset_board();
         }else{
             header("HTTP/1.1 405 Method Not Allowed");
         }
-        break;
+       }elseif($sub_resource=='piece'){ // περίπτωση που συνεχίζει πχ .../board/piece
+        if($http_method=='POST'){
+            move_piece($input);
+        }else{
+            header("HTTP/1.1 405 Method Not Allowed");
+        }
+       }else{
+        header("HTTP/1.1 404 Not Found");
+        echo json_encode(['errormsg'=>'Endpoint not found.']);
+       }
+       break;
 
     case 'status': // endpoint υπεύθυνο για την κατάσταση του παιχνιδιού και της σειράς παίκτη
         if($http_method == 'GET'){
