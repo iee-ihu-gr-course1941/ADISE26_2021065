@@ -57,6 +57,7 @@ function reset_board(){
 
 function move_piece($input){ // function υπεύθυνη για εκτέλεση κίνησης πιονιού
     global $mysqli;
+    
     //έλεγχος ταυτοποίησης παίκτη μέσω session token
     if(!isset($input['token']) || trim($input['token'])==''){ // έλεγχος ύπαρξης token
         header("HTTP/1.1 401 Unauthorized");
@@ -73,12 +74,26 @@ function move_piece($input){ // function υπεύθυνη για εκτέλεσ�
         echo json_encode(['errormsg'=>'Invalid token.']);
         return;
     }
+    
     // προσδιορίζονται τα χρώματα του τρέχοντος παίκτη και του αντιπάλου
     $player_color = $player['piece_color'];
     if($player_color == 'Red'){
         $opponent_color = 'Blue';
     }else{
         $opponent_color = 'Red';
+    }
+
+    // έλεγχος αν η παρτίδα είναι ενεργή και ποιος παίκτης έχει σειρά
+    $status = $mysqli -> query("SELECT * FROM game_status") -> fetch_assoc();
+    if($status['status'] != 'Start'){
+        header("HTTP/1.1 400 Bad Request");
+        echo json_encode(['errormsg'=>'Game is not active. Current status:'.$status['status']]);
+        return;
+    }
+    if($status['player_turn'] != $player_color){
+        header("HTTP/1.1 400 Bad Request");
+        echo json_encode(['errormsg'=>'Not your turn. Current turn:'.$status['player_turn']]);
+        return;
     }
 }
 ?>
