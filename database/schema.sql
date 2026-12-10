@@ -13,7 +13,7 @@ INSERT INTO `game_board` (`x`, `y`) VALUES
 (1,4),(2,4),(3,4),(4,4),(5,4),
 (1,5),(2,5),(3,5),(4,5),(5,5);
 
-CREATE TABLE `players` ( -- πίνακας με τα στοιχεία των παικτών
+CREATE TABLE `players` ( -- πίνακας με τα στοιχεία των (2) παικτών
   `username` varchar(30) DEFAULT NULL, -- όνομα παίκτη το οποίο θα είναι null μέχρι να κάνει login
   `piece_color` enum('Red','Blue') NOT NULL, -- το χρώμα των πιονιών του παίκτη (Primary Key)
   `token` varchar(255) DEFAULT NULL, -- μοναδικό session token για την επικοινωνία με το API
