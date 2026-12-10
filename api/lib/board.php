@@ -95,5 +95,22 @@ function move_piece($input){ // function υπεύθυνη για εκτέλεσ�
         echo json_encode(['errormsg'=>'Not your turn. Current turn:'.$status['player_turn']]);
         return;
     }
+
+    //έλεγχος αν δόθηκε (μέσω curl) id κάρτας και αν αυτή ανήκει στον παίκτη που παίζει
+    if(!isset($input['cardID'])){
+        header("HTTP/1.1 400 Bad Request");
+        echo json_encode(['errormsg'=>'Card ID is required.']);
+        return;
+    }
+    $card_id = (int)$input['cardID'];
+    $cardQuery = $mysqli -> prepare("SELECT id, card_name, moves FROM cards WHERE id = ? AND card_location = ?");
+    $cardQuery -> bind_param("is",$card_id,$player_color);
+    $cardQuery -> execute();
+    $card = $cardQuery -> get_result() -> fetch_assoc();
+    if(!$card){
+        header("HTTP/1.1 400 Bad Request");
+        echo json_encode(['errormsg'=>'Invalid card ID or card does not belong to your hand.']);
+        return;
+    }
 }
 ?>
