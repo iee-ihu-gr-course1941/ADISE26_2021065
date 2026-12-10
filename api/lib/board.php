@@ -54,4 +54,31 @@ function reset_board(){
     $mysqli -> query("UPDATE game_status SET status='Initialized', player_turn='$first_player', result=NULL");// μηδενισμός αποτελέσματος και αλλαγή κατάστασης και σειράς παίκτη
     show_board();
 }
+
+function move_piece($input){ // function υπεύθυνη για εκτέλεση κίνησης πιονιού
+    global $mysqli;
+    //έλεγχος ταυτοποίησης παίκτη μέσω session token
+    if(!isset($input['token']) || trim($input['token'])==''){ // έλεγχος ύπαρξης token
+        header("HTTP/1.1 401 Unauthorized");
+        echo json_encode(['errormsg'=>'Token is required.']);
+        return;
+    }
+    $token = trim($input['token']);
+    $player_token = $mysqli -> prepare("SELECT username, piece_color FROM players WHERE token = ?"); // αναζήτηση παίκτη στην βάση μέσω token
+    $player_token -> bind_param("s",$token);
+    $player_token -> execute();
+    $player = $player_token -> get_result() -> fetch_assoc();
+    if(!$player){ // περίπτωση όπου δεν βρεθεί κανένας παίκτης με token
+        header("HTTP/1.1 401 Not Authorized");
+        echo json_encode(['errormsg'=>'Invalid token.']);
+        return;
+    }
+    // προσδιορίζονται τα χρώματα του τρέχοντος παίκτη και του αντιπάλου
+    $player_color = $player['piece_color'];
+    if($player_color == 'Red'){
+        $opponent_color = 'Blue';
+    }else{
+        $opponent_color = 'Red';
+    }
+}
 ?>
