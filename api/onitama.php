@@ -9,7 +9,7 @@ require_once __DIR__ . '/lib/users.php';
 header('Content-Type: application/json; charset=utf-8');
 
 $http_method = $_SERVER['REQUEST_METHOD']; // παίρνουμε την μέθοδο του http αιτήματος (GET,POST,PUT);
-$request = explode('/', trim($_SERVER['PATH_INFO'] ?? '', '/')); // χωρίζει το url (πχ http://localhost/.../onitama.php/board) μετά το onitama.php, σε πίνακα λέξεων
+$request = explode('/', trim($_SERVER['PATH_INFO'] ?? '', '/')); // χωρίζει το url (πχ http://localhost/.../onitama.php/board) μετά το onitama.php σε πίνακα λέξεων
 $input = json_decode(file_get_contents('php://input'),true) ?? []; // διάβασμα των json δεδομένων και μετατροπή σε php πίνακα
 
 switch($r = array_shift($request)){
