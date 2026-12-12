@@ -117,12 +117,32 @@ function move_piece($input){ // function υπεύθυνη για εκτέλεσ�
     // δεν έχει νόμιμη κίνηση δηλαδή οταν κανένα από τα πιόνια του (Master και Student) 
     // δεν μπορεί να μετακινηθεί σε έγκυρο τετράγωνο χρησιμοποιώντας οποιαδήποτε από τις 2 κάρτες που κρατάει στο χέρι του
     if(isset($input['pass']) && $input['pass'] === true){
+        if(legal_move($player_color)){ // καλείται η function legal_move
+            header("HTTP/1.1 400 Bad Request");
+            echo json_encode(['errormsg'=>'Cannot play/say pass: you still have at least one legal move.']);
+            return;
+        }
         $mysqli -> prepare("UPDATE cards SET card_location = '$player_color' WHERE card_location = 'Neutral'");
         $mysqli -> prepare("UPDATE cards SET card_location = 'Neutral' WHERE id = '$card_id'");
         $mysqli -> prepare("UPDATE game_status SET player_turn = '$opponent_color'");
         $mysqli -> prepare("UPDATE players SET last_action = CURRENT_TIMESTAMP WHERE piece_color = '$player_color'")
         show_board();
         return;
+    }
+}
+function legal_move($p_color){ // function που ελέγχει αν ο παίκτης έχει έστω μία νόμιμη κίνηση
+    global $mysqli;
+    
+    $player_moves = $mysqli -> prepare("SELECT moves FROM cards WHERE card_location = ?"); // query για τις κάρτες που κρατά ο παίκτης
+    $player_moves -> bind_param("s",$p_color);
+    $player_color -> execute();
+    $cards = $player_moves -> get_result() -> fetch_all(MYSQLI_ASSOC); // αποθήκευση των 2 καρτών
+
+    if($p_color === 'Red'){
+        $dir = 1; // συντελεστής φοράς/κατεύθυνσης Red στο ταμπλό, προς τα πάνω
+    }
+    else{
+       $dir = -1; // συντελεστής φοράς/κατεύθυνσης Blue στο ταμπλό, αντίστροφα (προς τα κάτω)
     }
 }
 ?>
