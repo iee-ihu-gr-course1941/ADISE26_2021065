@@ -112,5 +112,17 @@ function move_piece($input){ // function υπεύθυνη για εκτέλεσ�
         echo json_encode(['errormsg'=>'Invalid card ID or card does not belong to your hand.']);
         return;
     }
+    
+    // περίπτωση όπου ο παίκτης δεν έχει καμία νόμιμη κίνηση οπότε υποχρεωτικά ανταλλάσει κάρτα και λέει πάσο
+    // δεν έχει νόμιμη κίνηση δηλαδή οταν κανένα από τα πιόνια του (Master και Student) 
+    // δεν μπορεί να μετακινηθεί σε έγκυρο τετράγωνο χρησιμοποιώντας οποιαδήποτε από τις 2 κάρτες που κρατάει στο χέρι του
+    if(isset($input['pass']) && $input['pass'] === true){
+        $mysqli -> prepare("UPDATE cards SET card_location = '$player_color' WHERE card_location = 'Neutral'");
+        $mysqli -> prepare("UPDATE cards SET card_location = 'Neutral' WHERE id = '$card_id'");
+        $mysqli -> prepare("UPDATE game_status SET player_turn = '$opponent_color'");
+        $mysqli -> prepare("UPDATE players SET last_action = CURRENT_TIMESTAMP WHERE piece_color = '$player_color'")
+        show_board();
+        return;
+    }
 }
 ?>
