@@ -146,6 +146,22 @@ function move_piece($input){ // function υπεύθυνη για εκτέλεσ�
         echo json_encode(['errormsg'=>'Coordinates must be between 1-5.']);
         return;
     }
+
+    // έλεγχος εγκυρότητας κίνησης στο ταμπλό
+    // δηλαδή αν ο παίκτης μετακινεί το δικό του πιόνι από το τετράγωνο αφετηρίας ($x, $y) και αν το τετράγωνο προορισμού ($new_x, $new_y) είναι ελεύθερο (από δικά του πιόνια)
+    $from_cell = $mysqli -> query("SELECT piece_type, piece_color FROM game_board WHERE x=$x AND y=$y")->fetch_assoc();
+    $to_cell = $mysqli -> query("SELECT piece_type, piece_color FROM game_board WHERE x=$new_x AND y=$new_y")->fetch_assoc();
+    
+    if($from_cell['piece_color'] != $player_color){
+        header("HTTP/1.1 400 Bad Request");
+        echo json_encode(['errormsg'=>'No piece of your color in the starting coordinates.']);
+        return;
+    }
+    if($to_cell['piece_color']!=$player_color){
+        header("HTTP/1.1 400 Bad Request");
+        echo json_encode(['errormsg'=>'Destination is taken by your own piece.'])
+        return;
+    }
 }
 function legal_move($p_color){ // function που ελέγχει αν ο παίκτης έχει έστω μία νόμιμη κίνηση
     global $mysqli;
