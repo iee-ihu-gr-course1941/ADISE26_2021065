@@ -129,6 +129,23 @@ function move_piece($input){ // function υπεύθυνη για εκτέλεσ�
         show_board();
         return;
     }
+
+    // έλεγχος για το όριο συντεταγμένων να είναι μεταξύ 1-5 
+    if(!isset($input['x'], $input['y'], $input['new_x'], $input['new_y'])){
+        header("HTTP/1.1 400 Bad Request");
+        echo json_encode(['errormsg'=>'Coordinates are required.']);
+        return;
+    }
+    $x = (int)$input['x'];
+    $y = (int)$input['y'];
+    $new_x = (int)$input['new_x'];
+    $new_y = (int)$input['new_y'];
+
+    if(($x<1 || $x>5) || ($y<1 || $y>5) || ($new_x<1 || $new_x>5) || ($new_y<1 || $new_y>5)){
+        header("HTTP/1.1 400 Bad Request");
+        echo json_encode(['errormsg'=>'Coordinates must be between 1-5.']);
+        return;
+    }
 }
 function legal_move($p_color){ // function που ελέγχει αν ο παίκτης έχει έστω μία νόμιμη κίνηση
     global $mysqli;
