@@ -133,6 +133,21 @@ function move_piece($input){ // function υπεύθυνη για εκτέλεσ�
 function legal_move($p_color){ // function που ελέγχει αν ο παίκτης έχει έστω μία νόμιμη κίνηση
     global $mysqli;
     
+    // κομμάτι κώδικα όπου φορτώνουμε όλο το ταμπλό στη μνήμη και εντοπίζουμε τις θέσεις των πιονιών του παίκτη
+    
+    $board = []; // πίνακας όπου κρατά το χρώμα του πιονιού σε κάθε τετράγωνο
+    $pieces = []; // πίνακας αποθήκευσης των συντεταγμένων των πιονιών του παίκτη που ελέγχεται αν έχει νόμιμη κίνηση
+
+    $q = $mysqli -> query("SELECT x,y, piece_color FROM game_board");
+    while($row = $q->fetch_assoc()){ // προσπέλαση κάθε τετραγώνου του ταμπλό, ανα γραμμή
+        $x = (int)$row['x']; // μετατροπή της συντεταγμένης x σε ακέραιο
+        $y = (int)$row['y']; // μετατροπή της συντεταγμένης y σε ακέραιο
+        $board[$x][$y] = $row ['piece_color']; 
+        if($row['piece_color']===$p_color){ // έλεγχος αν το πιόνι στην θέση αυτή ανήκει στον παίκτη που ελέγχεται
+            $pieces[] = ['x' => $x, 'y' => $y];
+        }
+    }
+
     $player_moves = $mysqli -> prepare("SELECT moves FROM cards WHERE card_location = ?"); // query για τις κάρτες που κρατά ο παίκτης
     $player_moves -> bind_param("s",$p_color);
     $player_color -> execute();
