@@ -162,6 +162,27 @@ function move_piece($input){ // function υπεύθυνη για εκτέλεσ�
         echo json_encode(['errormsg'=>'Destination is taken by your own piece.'])
         return;
     }
+
+    // έλεγχος για το αν η κίνηση που ζήτησε ο παίκτης (από το $x,$y στο $new_x,$new_y) επιτρέπεται από το μοτίβο της κάρτας που επέλεξε
+    // στο onitama οι κάρτες καθορίζουν πού επιτρέπεται να πάει οποιοδήποτε πιόνι στον συγκεκριμένο γύρο
+    if($player_color=='Red'){
+        $dir = 1;
+    }elseif($player_color=='Blue'){
+        $dir = -1;
+    }
+    $moves = json_decode($card['moves'],true);
+    $valid_move = false;
+    foreach($moves as $m){
+        if($x + ($m[0] * $dir) === $new_x && $y + ($m[1] * $dir) === $new_y){
+            $valid_move=true;
+            break;
+        }
+    }
+    if($valid_move==false){
+        header("HTTP/1.1 400 Bad Request");
+        echo json_encode(['errormsg'=>'Illegal move for card '. $card['card_name']]);
+        return;
+    }
 }
 function legal_move($p_color){ // function που ελέγχει αν ο παίκτης έχει έστω μία νόμιμη κίνηση
     global $mysqli;
