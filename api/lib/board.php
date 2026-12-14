@@ -183,6 +183,17 @@ function move_piece($input){ // function υπεύθυνη για εκτέλεσ�
         echo json_encode(['errormsg'=>'Illegal move for card '. $card['card_name']]);
         return;
     }
+
+    // κομμάτι κώδικα για την εκτέλεση κίνησης στο ταμπλό και εναλλαγή κάρτας
+    $moving_piece = $from_cell['piece_type']; // αποθήκευση του πιονιού ανάλογα με τον τύπο του (Master ή Student)
+    $captured_master = ($to_cell['piece_type']==='Master' && $to_cell['piece_color']===$opponent_color); // αν το τετράγωνο προορισμού περιλαμβάνει τον Master του αντιπάλου, τότε η μεταβλητή γίνεται true οπότε ο παίκτης κερδίζει με το Way of the Stone 
+    
+    $mysqli->query("UPDATE game_board SET piece_type=NULL, piece_color=NULL WHERE x=$x AND y=$y"); // άδειασμα του τετράγωνου αφετηρίας θέτοντας null 
+    $mysqli->query("UPDATE game_board SET piece_type='$moving_piece', piece_color='$player_color' WHERE x=$new_x AND y=$new_y"); // τοποθέτηση πιονιού στο τετράγωνο προορισμού
+
+    $mysqli->query("UPDATE cards SET card_location='$player_color' WHERE card_location='Neutral'"); // ο παίκτης πέρνει νέα κάρτα η οποία ήταν στην άκρη (Neutral)
+    $mysqli->query("UPDATE cards SET card_location='Neutral' WHERE id=$card_id"); // η κάρτα που χρησιμοποιήθηκε για την κίνηση πηγαίνει στην θέση Neutral
+    $mysqli->query("UPDATE players SET last_action=CURRENT_TIMESTAMP WHERE piece_color='$player_color'"); // ενημέρωση δραστηριότητας
 }
 function legal_move($p_color){ // function που ελέγχει αν ο παίκτης έχει έστω μία νόμιμη κίνηση
     global $mysqli;
