@@ -83,6 +83,8 @@ function move_piece($input){ // function υπεύθυνη για εκτέλεσ�
         $opponent_color = 'Red';
     }
 
+    check_player_timeout();
+
     // έλεγχος αν η παρτίδα είναι ενεργή και ποιος παίκτης έχει σειρά
     $status = $mysqli -> query("SELECT * FROM game_status") -> fetch_assoc();
     if($status['status'] != 'Start'){
@@ -122,10 +124,10 @@ function move_piece($input){ // function υπεύθυνη για εκτέλεσ�
             echo json_encode(['errormsg'=>'Cannot play/say pass: you still have at least one legal move.']);
             return;
         }
-        $mysqli -> prepare("UPDATE cards SET card_location = '$player_color' WHERE card_location = 'Neutral'");
-        $mysqli -> prepare("UPDATE cards SET card_location = 'Neutral' WHERE id = '$card_id'");
-        $mysqli -> prepare("UPDATE game_status SET player_turn = '$opponent_color'");
-        $mysqli -> prepare("UPDATE players SET last_action = CURRENT_TIMESTAMP WHERE piece_color = '$player_color'")
+        $mysqli -> query("UPDATE cards SET card_location = '$player_color' WHERE card_location = 'Neutral'");
+        $mysqli -> query("UPDATE cards SET card_location = 'Neutral' WHERE id = '$card_id'");
+        $mysqli -> query("UPDATE game_status SET player_turn = '$opponent_color'");
+        $mysqli -> query("UPDATE players SET last_action = CURRENT_TIMESTAMP WHERE piece_color = '$player_color'");
         show_board();
         return;
     }
@@ -157,9 +159,9 @@ function move_piece($input){ // function υπεύθυνη για εκτέλεσ�
         echo json_encode(['errormsg'=>'No piece of your color in the starting coordinates.']);
         return;
     }
-    if($to_cell['piece_color']!=$player_color){
+    if($to_cell['piece_color'] === $player_color){
         header("HTTP/1.1 400 Bad Request");
-        echo json_encode(['errormsg'=>'Destination is taken by your own piece.'])
+        echo json_encode(['errormsg'=>'Destination is taken by your own piece.']);
         return;
     }
 
@@ -194,6 +196,23 @@ function move_piece($input){ // function υπεύθυνη για εκτέλεσ�
     $mysqli->query("UPDATE cards SET card_location='$player_color' WHERE card_location='Neutral'"); // ο παίκτης πέρνει νέα κάρτα η οποία ήταν στην άκρη (Neutral)
     $mysqli->query("UPDATE cards SET card_location='Neutral' WHERE id=$card_id"); // η κάρτα που χρησιμοποιήθηκε για την κίνηση πηγαίνει στην θέση Neutral
     $mysqli->query("UPDATE players SET last_action=CURRENT_TIMESTAMP WHERE piece_color='$player_color'"); // ενημέρωση δραστηριότητας
+    
+    // έλεγχος νίκης
+    // η νίκη πραγματοποιείται όταν: 
+    // 1) "αιχμαλωτίζεται" το αντίπαλου πιόνι Master ή 
+    // 2) γίνεται η είσοδος Master στο ναό του αντιπάλου
+    $reached_enemy_temple = ($moving_piece === 'Master') && 
+    ( ($player_color==='Red' && $new_x === 3 && $new_y === 5) ||
+    ($player_color==='Blue' && $new_x === 3 && $new_y === 1)
+    );
+
+    if($captured_master==true || $reached_enemy_temple == true){
+        $win = $player_color . ' Win';
+        $mysqli -> query("UPDATE game_status SET status='End', player_turn=NULL, result='$win'");
+    }else{
+        $mysqli -> query("UPDATE game_status SET player_turn='$opponent_color'");
+    }
+    show_board();
 }
 function legal_move($p_color){ // function που ελέγχει αν ο παίκτης έχει έστω μία νόμιμη κίνηση
     global $mysqli;
@@ -215,7 +234,7 @@ function legal_move($p_color){ // function που ελέγχει αν ο παί�
 
     $player_moves = $mysqli -> prepare("SELECT moves FROM cards WHERE card_location = ?"); // query για τις κάρτες που κρατά ο παίκτης
     $player_moves -> bind_param("s",$p_color);
-    $player_color -> execute();
+    $player_moves -> execute();
     $cards = $player_moves -> get_result() -> fetch_all(MYSQLI_ASSOC); // αποθήκευση των 2 καρτών
 
     if($p_color === 'Red'){
@@ -233,7 +252,7 @@ function legal_move($p_color){ // function που ελέγχει αν ο παί�
                 $tx = $p['x'] + ($m[0] * $dir);
                 $ty = $p['y'] + ($m[1] * $dir);
                 if( ($tx>=1 && $tx<=5) && ($ty>=1 && $ty <=5 )){ // έλεγχος ότι ο προορισμός βρίσκεται εντός των ορίων 1..5 του ταμπλό
-                    if(($board[$tx][$ty] ?? null) !== $color){ // έλεγχος ότι το τετράγωνο προορισμού δεν περιέχει δικό μας πιόνι
+                    if(($board[$tx][$ty] ?? null) !== $p_color){ // έλεγχος ότι το τετράγωνο προορισμού δεν περιέχει δικό μας πιόνι
                         return true; // εύρεση έστω μιας νόμιμης κίνησης
                     }
                 }
