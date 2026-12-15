@@ -1,5 +1,1 @@
-AcceptPathInfo On
-RewriteEngine On
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^(.*)$ onitama.php/$1 [L,QSA]
+Require all denied
