@@ -12,4 +12,4 @@
     curl.exe -X GET http://localhost/.../api/onitama.php/status
 
 -Επιστροφή στοιχείων παικτών (χωρίς tokens):
-    curl.ext -X GET http://localhost/.../api/onitama.php/players
+    curl.exe -X GET http://localhost/.../api/onitama.php/players
