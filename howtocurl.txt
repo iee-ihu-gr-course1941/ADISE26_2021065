@@ -1,5 +1,15 @@
 (Test/Δεν αποτελεί το τελικό αρχείο)
-1. Αρχικοποίηση/Reset παιχνιδιού (POST /board)
-Καθαρίζει το ταμπλό και τους παίκτες, μοιράζει 5 τυχαίες κάρτες (2 Red, 2 Blue, 1 Neutral) και ορίζει ποιος παίζει πρώτος βάσει της κάρτας Neutral
 
-curl.exe -X POST http://localhost/.../api/onitama.php/board
+1. Αρχικοποίηση/Reset παιχνιδιού (POST /board)
+-Καθαρίζει το ταμπλό και τους παίκτες, μοιράζει 5 τυχαίες κάρτες (2 Red, 2 Blue, 1 Neutral) και ορίζει ποιος παίζει πρώτος βάσει της κάρτας Neutral:
+    curl.exe -X POST http://localhost/.../api/onitama.php/board
+
+2. Kατάσταση παιχνιδιού & ταμπλό (GET)
+-Επιστροφή πλήρους εικόνας (status, 25 θέσεις ταμπλό, 5 ενεργές κάρτες):
+    curl.exe -X GET http://localhost/.../api/onitama.php/board
+
+-Επιστροφή μόνο της κατάστασης του παιχνιδιού (status, player_turn, result):
+    curl.exe -X GET http://localhost/.../api/onitama.php/status
+
+-Επιστροφή στοιχείων παικτών (χωρίς tokens):
+    curl.ext -X GET http://localhost/.../api/onitama.php/players
