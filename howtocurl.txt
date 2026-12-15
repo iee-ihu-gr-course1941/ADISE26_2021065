@@ -1,0 +1,5 @@
+(Test/Δεν αποτελεί το τελικό αρχείο)
+1. Αρχικοποίηση/Reset παιχνιδιού (POST /board)
+Καθαρίζει το ταμπλό και τους παίκτες, μοιράζει 5 τυχαίες κάρτες (2 Red, 2 Blue, 1 Neutral) και ορίζει ποιος παίζει πρώτος βάσει της κάρτας Neutral
+
+curl.exe -X POST http://localhost/.../api/onitama.php/board
