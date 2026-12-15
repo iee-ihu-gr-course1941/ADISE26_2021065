@@ -21,6 +21,6 @@
     curl.exe -X PUT http://localhost/.../api/onitama.php/players/Red -H "Content-Type: application/json" -d '{\"username\": \"PlayerRed\"}'
 
 -Σύνδεση παίκτη Blue:
-    curl.exe -X PUT http://localhost/ADISE2026/ADISE26_2021065/api/onitama.php/players/Blue -H "Content-Type: application/json" -d '{\"username\": \"PlayerBlue\"}
+    curl.exe -X PUT http://localhost/.../api/onitama.php/players/Blue -H "Content-Type: application/json" -d '{\"username\": \"PlayerBlue\"}
 
 Επιβάλλεται η αποθήκευση των tokens των δύο παικτών για τις επόμενες εντολές.
