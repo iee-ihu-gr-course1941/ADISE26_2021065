@@ -32,7 +32,8 @@
    -x, y : Σύντεταγμένες αφετηρίας του πιονιού, πρέπει να είναι από 1-5
    -new_x, new_y : Συντεταγμένες προορισμού του πιονιού, πρέπει να είναι από 1-5
 
--Παράδειγμα κίνησης παίκτη Blue: curl.exe -X POST http://localhost/.../api/onitama.php/board/piece -H 
+-Παράδειγμα κίνησης παίκτη Blue:
+curl.exe -X POST http://localhost/.../api/onitama.php/board/piece -H 
 "Content-Type: application/json" -d '{\"token\": \"<BLUE_TOKEN>\", \"cardID\": 
 14, \"x\": 3, \"y\": 5, \"new_x\": 3, \"new_y\": 4}'
 
@@ -44,3 +45,24 @@
 curl.exe -X POST http://localhost/.../api/onitama.php/board/piece -H 
 "Content-Type: application/json" -d '{\"token\": \"<RED_TOKEN>\", \"cardID\": 4,
  \"pass\": true}'
+
+6. Δοκιμές ελέγχου εγκυρότητας και σφαλμάτων (401 Unauthorized)
+-Λανθασμένο ή ανύπαρκτο session token:
+curl.exe -X POST http://localhost/.../api/onitama.php/board/piece -H 
+"Content-Type: application/json" -d '{\"token\": \"invalid_token\", \"cardID\": 
+4, \"x\": 3, \"y\": 1, \"new_x\": 3, \"new_y\": 2}
+
+-Κίνηση εκτός σειράς παίκτη:
+curl.exe -X POST http://localhost/.../api/onitama.php/board/piece -H 
+"Content-Type: application/json" -d '{\"token\": \"<BLUE_TOKEN>\", \"cardID\": 
+14, \"x\": 3, \"y\": 5, \"new_x\": 3, \"new_y\": 4}'
+
+-Επιλογή κάρτας που δεν ανήκει στον παίκτη:
+curl.exe -X POST http://localhost/.../api/onitama.php/board/piece -H 
+"Content-Type: application/json" -d '{\"token\": \"<RED_TOKEN>\", \"cardID\": 
+10, \"x\": 3, \"y\": 1, \"new_x\": 2, \"new_y\": 2}'
+
+-Συντεταγμένες εκτός ορίων 1-5:
+curl.exe -X POST http://localhost/.../api/onitama.php/board/piece -H 
+"Content-Type: application/json" -d '{\"token\": \"<RED_TOKEN>\", \"cardID\": 
+7, \"x\": 1, \"y\": 1, \"new_x\": 0, \"new_y\": 1}'
