@@ -24,3 +24,12 @@
     curl.exe -X PUT http://localhost/.../api/onitama.php/players/Blue -H "Content-Type: application/json" -d '{\"username\": \"PlayerBlue\"}
 
 Επιβάλλεται η αποθήκευση των tokens των δύο παικτών για τις επόμενες εντολές.
+
+4. Εκτέλεση κίνησης πιονιού (POST /board/piece)
+   Παράμετροι για το Json:
+   -token : Το session token του παίκτη
+   -cardID : Το id μιας από τις δύο κάρτες που βρίσκονται στο χέρι του παίκτη
+   -x, y : Σύντεταγμένες αφετηρίας του πιονιού, πρέπει να είναι από 1-5
+   -new_x, new_y : Συντεταγμένες προορισμού του πιονιού, πρέπει να είναι από 1-5
+
+-Παράδειγμα κίνησης παίκτη Blue: curl.exe -X POST http://localhost/.../api/onitama.php/board/piece -H "Content-Type: application/json" -d '{\"token\": \"<BLUE_TOKEN>\", \"cardID\": 14, \"x\": 3, \"y\": 5, \"new_x\": 3, \"new_y\": 4}'
