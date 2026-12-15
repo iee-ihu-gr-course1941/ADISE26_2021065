@@ -35,3 +35,12 @@
 -Παράδειγμα κίνησης παίκτη Blue: curl.exe -X POST http://localhost/.../api/onitama.php/board/piece -H 
 "Content-Type: application/json" -d '{\"token\": \"<BLUE_TOKEN>\", \"cardID\": 
 14, \"x\": 3, \"y\": 5, \"new_x\": 3, \"new_y\": 4}'
+
+5. Περίπτωση μηχανισμού Deadlock / Υποχρεωτικό πάσο (POST /board/piece)
+Αν ο παίκτης δεν διαθέτει καμία απολύτως νόμιμη κίνηση, με καμία από τις δύο κάρτες του,
+τότε υποχρεώνεται να ανταλλάξει μία κάρτα του με την κάρτα Neutral.
+Αν όμως υπάρχει έστω μία νόμιμη κίνηση, τότε το API απορρίπτει το αίτημα.
+
+curl.exe -X POST http://localhost/.../api/onitama.php/board/piece -H 
+"Content-Type: application/json" -d '{\"token\": \"<RED_TOKEN>\", \"cardID\": 4,
+ \"pass\": true}'
