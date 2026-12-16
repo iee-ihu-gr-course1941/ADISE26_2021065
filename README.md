@@ -5,7 +5,6 @@ Web API σχεδιασμένο για το επιτραπέζιο παιχνίδ
 ## Τεχνολογίες
 - **Γλώσσα Προγραμματισμού:** PHP 8+
 - **Διεπαφή / Τύπος Εφαρμογής:** RESTful Web API (ανταλλαγή δεδομένων σε JSON, χρήση μέσω CLI / `curl` ή Postman)
-- **Πρόσβαση στη Βάση Δεδομένων:** MySQLi (Prepared Statements & Parameter Binding)
 - **Βάση Δεδομένων:** MySQL
 - **Web Server & Routing:** Apache HTTP Server (`AcceptPathInfo On`, `.htaccess`)
 - **Αρχιτεκτονική:** HTTP Request -> Router `onitama.php` -> Domain Handlers `board.php`, `players.php`, `status.php` -> MySQL Database
