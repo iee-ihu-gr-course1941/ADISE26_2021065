@@ -261,4 +261,35 @@ function legal_move($p_color){ // function που ελέγχει αν ο παί�
     }
     return false;
 }
+
+function record_game_wins($winner_color, $win_reason){ // function όπου καταγράφεται το αποτέλεσμα του αγώνα και ενημερώνεται το σύνολο νικών Red/Blue στον πίνακα scoreboard
+    global $mysqli;
+
+    // παίρνουμε το username του νικητή από τον πίνακα players
+    $player_query = $mysqli -> prepare("SELECT username FROM players WHERE piece_color = ?");
+    $player_query = bind_param("s",$winner_color);
+    $player_query -> execute();
+    $username = $player_query->get_result()->fetch_assoc();
+
+    if($username && !empty($username['username'])){ // έλεγχος αν βρέθηκε εγγραφή και το username δεν είναι κενό
+        $winner_username = $username['username'];
+    }else{
+        $winner_username = $winner_color;
+    }
+
+    // παίρνουμε τις νίκες των παικτών (Red & Blue) από το scoreboard
+    $query_wins = $mysqli -> query("SELECT red_player_wins, blue_player_wins FROM scoreboard ORDER BY ended_at DESC, id DESC LIMIT 1");
+    $red_wins = 0;
+    $blue_wins = 0;
+    if($row = $query_wins->fetch_assoc()){
+        $red_wins = (int)$row['red_player_wins'];
+        $blue_wins = (int)$row['blue_player_wins'];
+    }
+
+    if($win_reason=='Red'){
+        $red_wins++;
+    }else{
+        $blue_wins++;
+    }
+}
 ?>
