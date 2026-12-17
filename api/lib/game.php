@@ -1,6 +1,7 @@
 <?php
-// η game.php ελέγχει την κατάσταση του παιχνιδιού και αν έχει εγκαταλέιψει κάποιος παίκτης
+// η game.php ελέγχει την κατάσταση του παιχνιδιού, αν έχει εγκαταλέιψει κάποιος παίκτης και τις νίκες των παικτών
 // ζητούμενο το timeout από τις απαιτήσεις της εργασίας (session timeout)
+// επιστρέφει τις νίκες των παικτών (επιπλέον λειτουργικότητα για bonus βαθμό)
 function show_game_status(){
     global $mysqli;
     check_player_timeout();
@@ -24,5 +25,21 @@ function check_player_timeout(){
         $result = ($row['player_turn'] == 'Red') ? 'Blue Win' : 'Red Win'; // νικάει ο αντίπαλος την παρτίδα
         $mysqli -> query("UPDATE game_status SET status = 'Abort', result = '$result', player_turn = NULL"); // τερματισμός της παρτίδας
     }
+}
+
+function show_game_wins(){
+    global $mysqli;
+    // ταξινόμηση πρώτα με βάση τον χρόνο και σε περίπτωση που το παιχνίδι τελείωσε την ίδια στιγμή, χρησιμοποιείται το id για να βγαίνει ο πιο πρόσφατος αγώνας
+    $query = $mysqli->query("SELECT * FROM scoreboard ORDER BY ended_at DESC, id DESC");
+    $score = [];
+    while($row = $query->fetch_assoc()){
+        // σε κάθε πεδίο βάζουμε μπροστά int γιατί η PHP, by default, με το fetch_assoc() επιστρέφει όλες τις τιμές των πεδίων ως string
+        $row['id'] = (int)$row['id'];
+        $row['red_player_wins'] = (int)$row['red_player_wins'];
+        $row['blue_player_wins'] = (int)$row['blue_player_wins'];
+        $score[] = $row;
+    }
+    header('Content-Type: application/json');
+    echo json_encode($score,JSON_PRETTY_PRINT);
 }
 ?>
