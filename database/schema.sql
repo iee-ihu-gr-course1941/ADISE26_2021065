@@ -29,3 +29,13 @@ CREATE TABLE `cards` (
   `moves` varchar(255) NOT NULL, -- json array που σχετίζεται με τις κινήσεις
   PRIMARY KEY(`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
+
+CREATE TABLE IF NOT EXISTS `scoreboard` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY, -- μοναδικό αναγνωριστικό (ID) κάθε εγγραφής αγώνα
+  `winner_username` VARCHAR(50) NOT NULL, -- όνομα χρήστη του νικητή
+  `winner_color` ENUM('Red','Blue') NOT NULL, -- χρώμα πιονιών του νικητή
+  `win_reason` VARCHAR(50) NOT NULL, -- τρόπος που κέρδισε (Way of the Stone / Way of the Stream)
+  `red_player_wins` INT NOT NULL DEFAULT 0, -- πόσες φορές κέρδισε το παιχνίδι ο κόκκινος παίκτης
+  `blue_player_wins` INT NOT NULL DEFAULT 0, -- πόσες φορές κέρδισε το παιχνίδι ο μπλε παίκτης
+  `ended_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP -- ημερομηνία και ώρα λήξης του αγώνα
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
