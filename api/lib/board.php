@@ -208,7 +208,9 @@ function move_piece($input){ // function υπεύθυνη για εκτέλεσ�
 
     if($captured_master==true || $reached_enemy_temple == true){
         $win = $player_color . ' Win';
+        $tactic = $captured_master ? 'Way of the Stone' : 'Way of the Stream';
         $mysqli -> query("UPDATE game_status SET status='End', player_turn=NULL, result='$win'");
+        record_game_wins($player_color, $tactic);
     }else{
         $mysqli -> query("UPDATE game_status SET player_turn='$opponent_color'");
     }
