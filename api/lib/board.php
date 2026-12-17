@@ -267,7 +267,7 @@ function record_game_wins($winner_color, $win_reason){ // function όπου κα
 
     // παίρνουμε το username του νικητή από τον πίνακα players
     $player_query = $mysqli -> prepare("SELECT username FROM players WHERE piece_color = ?");
-    $player_query = bind_param("s",$winner_color);
+    $player_query -> bind_param("s",$winner_color);
     $player_query -> execute();
     $username = $player_query->get_result()->fetch_assoc();
 
@@ -286,10 +286,17 @@ function record_game_wins($winner_color, $win_reason){ // function όπου κα
         $blue_wins = (int)$row['blue_player_wins'];
     }
 
-    if($win_reason=='Red'){
+    if($winner_color=='Red'){
         $red_wins++;
     }else{
         $blue_wins++;
     }
+
+    // εισαγωγή νέας εγγραφής στον πίνακα scoreboard
+    $new_entry = $mysqli->prepare(
+        "INSERT INTO scoreboard (winner_username, winner_color, win_reason, red_player_wins, blue_player_wins) VALUES (?,?,?,?,?)"
+    );
+    $new_entry->bind_param("sssii",$winner_username, $winner_color, $win_reason, $red_wins, $blue_wins);
+    $new_entry->execute();
 }
 ?>
