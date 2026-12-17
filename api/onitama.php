@@ -47,6 +47,15 @@ switch($r = array_shift($request)){
         $player_color = array_shift($request);
         playerControl($http_method,$player_color,$input);
         break;
+    
+    case 'scoreboard':
+        if($http_method == 'GET'){
+            show_game_wins();
+        }else{
+            header("HTTP/1.1 405 Method Not Allowed");
+            echo json_encode(['errormsg'=>'Method Not Allowed']);
+        }
+        break;
 
         default: // περίπτωση όπου το URL δεν αντιστοιχεί σε γνωστό endpoint
             header("HTTP/1.1 404 Not Found");
