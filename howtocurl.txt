@@ -1,30 +1,28 @@
-(Test/Δεν αποτελεί το τελικό αρχείο)
-
 1. Αρχικοποίηση/Reset παιχνιδιού (POST /board)
 -Καθαρίζει το ταμπλό και τους παίκτες, μοιράζει 5 τυχαίες κάρτες (2 Red, 2 Blue, 1 Neutral) και ορίζει ποιος παίζει πρώτος βάσει της κάρτας Neutral:
-    curl.exe -X POST http://localhost/.../api/onitama.php/board
+    curl.exe -X POST https://users.iee.ihu.gr/~iee2021065/ADISE26_2021065/api/onitama.php/board
 
 2. Kατάσταση παιχνιδιού & ταμπλό (GET)
 -Επιστροφή πλήρους εικόνας (status, 25 θέσεις ταμπλό, 5 ενεργές κάρτες):
-    curl.exe -X GET http://localhost/.../api/onitama.php/board
+    curl.exe -X GET https://users.iee.ihu.gr/~iee2021065/ADISE26_2021065/api/onitama.php/board
 
 -Επιστροφή μόνο της κατάστασης του παιχνιδιού (status, player_turn, result):
-    curl.exe -X GET http://localhost/.../api/onitama.php/status
+    curl.exe -X GET https://users.iee.ihu.gr/~iee2021065/ADISE26_2021065/api/onitama.php/status
 
 -Επιστροφή στοιχείων παικτών (χωρίς tokens):
-    curl.exe -X GET http://localhost/.../api/onitama.php/players
+    curl.exe -X GET https://users.iee.ihu.gr/~iee2021065/ADISE26_2021065/api/onitama.php/players
 
 -Εμφάνιση ιστορικού αποτελεσμάτων και συνολικών νικών Red/Blue:
-    curl.exe -X GET http://localhost/.../api/onitama.php/scoreboard
+    curl.exe -X GET https://users.iee.ihu.gr/~iee2021065/ADISE26_2021065/api/onitama.php/scoreboard
 
 3. Σύνδεση παικτών - Authentication (PUT /players/{color})
    Απευθείας μετά την σύνδεση και των δύο παικτών (Red & Blue), η κατάσταση του παιχνιδιού από "Initialized" γίνεται "Start"
 
 -Σύνδεση παίκτη Red:
-    curl.exe -X PUT http://localhost/.../api/onitama.php/players/Red -H "Content-Type: application/json" -d '{\"username\": \"PlayerRed\"}'
+    curl.exe -X PUT https://users.iee.ihu.gr/~iee2021065/ADISE26_2021065/api/onitama.php/players/Red -H "Content-Type: application/json" -d '{\"username\": \"PlayerRed\"}'
 
 -Σύνδεση παίκτη Blue:
-    curl.exe -X PUT http://localhost/.../api/onitama.php/players/Blue -H "Content-Type: application/json" -d '{\"username\": \"PlayerBlue\"}
+    curl.exe -X PUT https://users.iee.ihu.gr/~iee2021065/ADISE26_2021065/api/onitama.php/players/Blue -H "Content-Type: application/json" -d '{\"username\": \"PlayerBlue\"}
 
 Επιβάλλεται η αποθήκευση των tokens των δύο παικτών για τις επόμενες εντολές.
 
@@ -36,7 +34,7 @@
    -new_x, new_y : Συντεταγμένες προορισμού του πιονιού, πρέπει να είναι από 1-5
 
 -Παράδειγμα κίνησης παίκτη Blue:
-curl.exe -X POST http://localhost/.../api/onitama.php/board/piece -H 
+curl.exe -X POST https://users.iee.ihu.gr/~iee2021065/ADISE26_2021065/api/onitama.php/board/piece -H 
 "Content-Type: application/json" -d '{\"token\": \"<BLUE_TOKEN>\", \"cardID\": 
 14, \"x\": 3, \"y\": 5, \"new_x\": 3, \"new_y\": 4}'
 
@@ -45,27 +43,27 @@ curl.exe -X POST http://localhost/.../api/onitama.php/board/piece -H
 τότε υποχρεώνεται να ανταλλάξει μία κάρτα του με την κάρτα Neutral.
 Αν όμως υπάρχει έστω μία νόμιμη κίνηση, τότε το API απορρίπτει το αίτημα.
 
-curl.exe -X POST http://localhost/.../api/onitama.php/board/piece -H 
+curl.exe -X POST https://users.iee.ihu.gr/~iee2021065/ADISE26_2021065/api/onitama.php/board/piece -H 
 "Content-Type: application/json" -d '{\"token\": \"<RED_TOKEN>\", \"cardID\": 4,
  \"pass\": true}'
 
 6. Δοκιμές ελέγχου εγκυρότητας και σφαλμάτων (401 Unauthorized)
 -Λανθασμένο ή ανύπαρκτο session token:
-curl.exe -X POST http://localhost/.../api/onitama.php/board/piece -H 
+curl.exe -X POST https://users.iee.ihu.gr/~iee2021065/ADISE26_2021065/api/onitama.php/board/piece -H 
 "Content-Type: application/json" -d '{\"token\": \"invalid_token\", \"cardID\": 
 4, \"x\": 3, \"y\": 1, \"new_x\": 3, \"new_y\": 2}
 
 -Κίνηση εκτός σειράς παίκτη:
-curl.exe -X POST http://localhost/.../api/onitama.php/board/piece -H 
+curl.exe -X POST https://users.iee.ihu.gr/~iee2021065/ADISE26_2021065/api/onitama.php/board/piece -H 
 "Content-Type: application/json" -d '{\"token\": \"<BLUE_TOKEN>\", \"cardID\": 
 14, \"x\": 3, \"y\": 5, \"new_x\": 3, \"new_y\": 4}'
 
 -Επιλογή κάρτας που δεν ανήκει στον παίκτη:
-curl.exe -X POST http://localhost/.../api/onitama.php/board/piece -H 
+curl.exe -X POST https://users.iee.ihu.gr/~iee2021065/ADISE26_2021065/api/onitama.php/board/piece -H 
 "Content-Type: application/json" -d '{\"token\": \"<RED_TOKEN>\", \"cardID\": 
 10, \"x\": 3, \"y\": 1, \"new_x\": 2, \"new_y\": 2}'
 
 -Συντεταγμένες εκτός ορίων 1-5:
-curl.exe -X POST http://localhost/.../api/onitama.php/board/piece -H 
+curl.exe -X POST https://users.iee.ihu.gr/~iee2021065/ADISE26_2021065/api/onitama.php/board/piece -H 
 "Content-Type: application/json" -d '{\"token\": \"<RED_TOKEN>\", \"cardID\": 
 7, \"x\": 1, \"y\": 1, \"new_x\": 0, \"new_y\": 1}'
