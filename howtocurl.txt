@@ -14,6 +14,9 @@
 -Επιστροφή στοιχείων παικτών (χωρίς tokens):
     curl.exe -X GET http://localhost/.../api/onitama.php/players
 
+-Εμφάνιση ιστορικού αποτελεσμάτων και συνολικών νικών Red/Blue
+    curl.exe -X GET http://localhost/.../api/onitama.php/scoreboard
+
 3. Σύνδεση παικτών - Authentication (PUT /players/{color})
    Απευθείας μετά την σύνδεση και των δύο παικτών (Red & Blue), η κατάσταση του παιχνιδιού από "Initialized" γίνεται "Start"
 
