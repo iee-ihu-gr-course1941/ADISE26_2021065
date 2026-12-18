@@ -14,7 +14,7 @@
 -Επιστροφή στοιχείων παικτών (χωρίς tokens):
     curl.exe -X GET http://localhost/.../api/onitama.php/players
 
--Εμφάνιση ιστορικού αποτελεσμάτων και συνολικών νικών Red/Blue
+-Εμφάνιση ιστορικού αποτελεσμάτων και συνολικών νικών Red/Blue:
     curl.exe -X GET http://localhost/.../api/onitama.php/scoreboard
 
 3. Σύνδεση παικτών - Authentication (PUT /players/{color})
