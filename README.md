@@ -2,7 +2,7 @@
 
 Web API σχεδιασμένο για το επιτραπέζιο παιχνίδι Onitama
 
-**Base URL:** `https://users.iee.ihu.gr/~iee2021065/ADISE26_2021065/api/onitama.php`
+**URL:** `https://users.iee.ihu.gr/~iee2021065/ADISE26_2021065/api/onitama.php`
 
 ## Τεχνολογίες
 - **Γλώσσα Προγραμματισμού:** PHP 8+
