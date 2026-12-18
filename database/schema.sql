@@ -37,5 +37,5 @@ CREATE TABLE IF NOT EXISTS `scoreboard` (
   `win_reason` VARCHAR(50) NOT NULL, -- τρόπος που κέρδισε (Way of the Stone / Way of the Stream)
   `red_player_wins` INT NOT NULL DEFAULT 0, -- πόσες φορές κέρδισε το παιχνίδι ο κόκκινος παίκτης
   `blue_player_wins` INT NOT NULL DEFAULT 0, -- πόσες φορές κέρδισε το παιχνίδι ο μπλε παίκτης
-  `ended_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP -- ημερομηνία και ώρα λήξης του αγώνα
+  `ended_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP -- ημερομηνία και ώρα λήξης του παιχνιδιού
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
